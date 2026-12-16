@@ -17,20 +17,20 @@ const Contact = () => {
         }}
       >
         {/* Header Section */}
-        <section style={{ padding: "4rem 0" }}>
+        <section style={{ padding: "2.5rem 0" }}>
           <div className="numbered-heading contact">Get In Touch</div>
 
           <p
             style={{
-              fontSize: "1.1rem",
-              lineHeight: "1.7",
+              fontSize: "1.05rem",
+              lineHeight: "1.75",
               maxWidth: "600px",
               marginBottom: "3rem",
               color: "var(--slate)",
             }}
           >
-            Saya sedang mencari kesempatan magang. Apakah Anda memiliki
-            proyek yang ingin saya bantu? Saya akan sangat senang bergabung dengan anda!
+            Saya terbuka untuk peluang kerja penuh waktu, proyek kolaborasi, maupun freelance di
+            bidang Back-End &amp; Data. Jangan ragu untuk menghubungi saya!
           </p>
 
           <div
@@ -71,6 +71,7 @@ const Contact = () => {
                       width: "50px",
                       height: "50px",
                       background: "var(--green-tint)",
+                      border: "1px solid var(--green-border)",
                       borderRadius: "50%",
                       display: "flex",
                       alignItems: "center",
@@ -79,28 +80,39 @@ const Contact = () => {
                       fontSize: "1.2rem",
                     }}
                   >
-                    📧
+                    💬
                   </div>
                   <div>
                     <div
                       style={{
-                        color: "var(--lightest-slate)",
-                        fontWeight: "500",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
                         marginBottom: "0.3rem",
                       }}
                     >
-                      Email
+                      <span style={{ color: "var(--lightest-slate)", fontWeight: "600" }}>
+                        WhatsApp
+                      </span>
+                      <span
+                        className="tech-tag"
+                        style={{ fontSize: "0.68rem", padding: "0.15rem 0.5rem" }}
+                      >
+                        Utama
+                      </span>
                     </div>
                     <a
-                      href="mailto:intanfir27@gmail.com"
+                      href="https://wa.me/6285706567078"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       style={{
                         color: "var(--green)",
                         textDecoration: "none",
-                        fontFamily: "SF Mono, Fira Code, monospace",
+                        fontFamily: "var(--font-mono)",
                         fontSize: "0.9rem",
                       }}
                     >
-                      intanfir27@gmail.com
+                      +62 857-0656-7078
                     </a>
                   </div>
                 </div>
@@ -125,7 +137,7 @@ const Contact = () => {
                       fontSize: "1.2rem",
                     }}
                   >
-                    📱
+                    📧
                   </div>
                   <div>
                     <div
@@ -135,17 +147,19 @@ const Contact = () => {
                         marginBottom: "0.3rem",
                       }}
                     >
-                      Phone
+                      Email
                     </div>
-                    <div
+                    <a
+                      href="mailto:intanfir27@gmail.com"
                       style={{
-                        color: "var(--green)",
-                        fontFamily: "SF Mono, Fira Code, monospace",
+                        color: "var(--light-slate)",
+                        textDecoration: "none",
+                        fontFamily: "var(--font-mono)",
                         fontSize: "0.9rem",
                       }}
                     >
-                      +62 857-0656-7078
-                    </div>
+                      intanfir27@gmail.com
+                    </a>
                   </div>
                 </div>
 
@@ -236,29 +250,10 @@ const Contact = () => {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{
-                        width: "50px",
-                        height: "50px",
-                        background: "var(--green-tint)",
-                        borderRadius: "50%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "var(--green)",
-                        textDecoration: "none",
-                        fontSize: "1.2rem",
-                        transition: "all 0.25s ease",
-                      }}
-                      onMouseOver={(e) => {
-                        e.target.style.background = "var(--green)";
-                        e.target.style.color = "var(--deep-navy)";
-                        e.target.style.transform = "translateY(-3px)";
-                      }}
-                      onMouseOut={(e) => {
-                        e.target.style.background = "var(--green-tint)";
-                        e.target.style.color = "var(--green)";
-                        e.target.style.transform = "translateY(0)";
-                      }}
+                      aria-label={social.name}
+                      title={social.name}
+                      className="social-circle"
+                      style={{ fontSize: "1.15rem" }}
                     >
                       {social.icon}
                     </a>
@@ -291,13 +286,13 @@ const Contact = () => {
               <p
                 style={{
                   color: "var(--light-slate)",
-                  lineHeight: "1.6",
+                  lineHeight: "1.65",
                   marginBottom: "2rem",
                   textAlign: "center",
                 }}
               >
-                Saya terbuka untuk peluang magang, freelance dan pekerjaan penuh waktu. Jangan ragu untuk
-                menghubungi saya melalui email atau WhatsApp.
+                Saya terbuka untuk peluang pekerjaan penuh waktu, freelance, maupun kolaborasi
+                proyek. Hubungi saya melalui WhatsApp untuk respon paling cepat, atau via email.
               </p>
 
               <div
@@ -308,27 +303,16 @@ const Contact = () => {
                 }}
               >
                 <a
-                  href="mailto:intanfir27@gmail.com"
-                  className="premium-btn"
-                  style={{
-                    textAlign: "center",
-                    textDecoration: "none",
-                  }}
-                >
-                  📧 Send Email
-                </a>
-
-                <a
                   href="https://wa.me/6285706567078"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="secondary-btn"
-                  style={{
-                    textAlign: "center",
-                    textDecoration: "none",
-                  }}
+                  className="premium-btn"
                 >
-                  💬 WhatsApp
+                  <span>💬 Chat via WhatsApp</span>
+                </a>
+
+                <a href="mailto:intanfir27@gmail.com" className="secondary-btn">
+                  📧 Send Email
                 </a>
               </div>
             </div>

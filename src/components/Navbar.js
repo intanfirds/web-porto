@@ -8,12 +8,17 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const navItems = [
     { path: "/", name: "Home", number: "01." },
@@ -30,11 +35,14 @@ const Navbar = () => {
           top: 0,
           width: "100%",
           zIndex: 1000,
-          padding: "1rem 1.5rem",
-          background: isScrolled ? "rgba(10, 25, 47, 0.95)" : "rgba(10, 25, 47, 0.9)",
-          backdropFilter: "blur(10px)",
+          padding: isScrolled ? "0.85rem 1.5rem" : "1.1rem 1.5rem",
+          background: isScrolled ? "rgba(10, 25, 47, 0.94)" : "rgba(10, 25, 47, 0.85)",
+          backdropFilter: "blur(12px)",
           transition: "all 0.25s ease",
-          borderBottom: isScrolled ? "1px solid rgba(100, 255, 218, 0.1)" : "none",
+          borderBottom: isScrolled
+            ? "1px solid rgba(100, 255, 218, 0.12)"
+            : "1px solid transparent",
+          boxShadow: isScrolled ? "0 10px 30px -15px rgba(2, 12, 27, 0.7)" : "none",
         }}
       >
         <div
@@ -52,105 +60,89 @@ const Navbar = () => {
             style={{
               color: "var(--green)",
               textDecoration: "none",
-              fontSize: "1.3rem",
-              fontWeight: "bold",
-              fontFamily: "SF Mono, Fira Code, monospace",
-              zIndex: 1001,
+              fontSize: "1.15rem",
+              fontWeight: "600",
+              fontFamily: "var(--font-mono)",
+              letterSpacing: "-0.02em",
+              zIndex: 1002,
             }}
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            MyPortfolio
+            &lt;Intan /&gt;
           </Link>
 
           {/* Desktop Navigation */}
-          <div
-            style={{
-              display: window.innerWidth <= 768 ? "none" : "flex",
-              gap: "2rem",
-              alignItems: "center",
-            }}
-          >
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                style={{
-                  color: location.pathname === item.path ? "var(--green)" : "var(--light-slate)",
-                  textDecoration: "none",
-                  fontSize: "0.9rem",
-                  fontFamily: "SF Mono, Fira Code, monospace",
-                  transition: "color 0.25s ease",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.3rem",
-                }}
-              >
-                <span style={{ color: "var(--green)", fontSize: "0.8rem" }}>{item.number}</span>
-                {item.name}
-              </Link>
-            ))}
+          <div className="nav-desktop">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`nav-link${isActive ? " active" : ""}`}
+                >
+                  <span style={{ color: "var(--green)", fontSize: "0.78rem" }}>{item.number}</span>
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            className="nav-mobile-btn"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            style={{
-              display: window.innerWidth <= 768 ? "flex" : "none",
-              flexDirection: "column",
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              padding: "0.5rem",
-              zIndex: 1001,
-            }}
           >
             <span
               style={{
-                width: "20px",
+                width: "22px",
                 height: "2px",
                 background: isMobileMenuOpen ? "var(--green)" : "var(--light-slate)",
                 margin: "3px 0",
                 transition: "all 0.3s ease",
-                transform: isMobileMenuOpen ? "rotate(45deg) translate(5px, 5px)" : "none",
+                transform: isMobileMenuOpen ? "rotate(45deg) translate(5px, 6px)" : "none",
               }}
-            ></span>
+            />
             <span
               style={{
-                width: "20px",
+                width: "22px",
                 height: "2px",
                 background: isMobileMenuOpen ? "transparent" : "var(--light-slate)",
                 margin: "3px 0",
                 transition: "all 0.3s ease",
               }}
-            ></span>
+            />
             <span
               style={{
-                width: "20px",
+                width: "22px",
                 height: "2px",
                 background: isMobileMenuOpen ? "var(--green)" : "var(--light-slate)",
                 margin: "3px 0",
                 transition: "all 0.3s ease",
-                transform: isMobileMenuOpen ? "rotate(-45deg) translate(7px, -6px)" : "none",
+                transform: isMobileMenuOpen ? "rotate(-45deg) translate(5px, -6px)" : "none",
               }}
-            ></span>
+            />
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Drawer */}
         <div
           style={{
             position: "fixed",
             top: 0,
-            left: 0,
-            width: "100%",
+            right: 0,
+            width: "min(75vw, 320px)",
             height: "100vh",
-            background: "var(--deep-navy)",
+            background: "var(--light-navy)",
+            borderLeft: "1px solid rgba(100, 255, 218, 0.12)",
             display: isMobileMenuOpen ? "flex" : "none",
             flexDirection: "column",
             justifyContent: "center",
             alignItems: "center",
-            zIndex: 1000,
-            transition: "all 0.3s ease",
+            zIndex: 1001,
+            boxShadow: "-10px 0 30px -15px var(--navy-shadow)",
           }}
         >
           <div
@@ -158,44 +150,36 @@ const Navbar = () => {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: "2rem",
+              gap: "1.75rem",
             }}
           >
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                style={{
-                  color: location.pathname === item.path ? "var(--green)" : "var(--light-slate)",
-                  textDecoration: "none",
-                  fontSize: "1.2rem",
-                  fontFamily: "SF Mono, Fira Code, monospace",
-                  transition: "color 0.25s ease",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  padding: "1rem 2rem",
-                }}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <span style={{ color: "var(--green)", fontSize: "0.9rem" }}>{item.number}</span>
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`nav-link${isActive ? " active" : ""}`}
+                  style={{ fontSize: "1.1rem", padding: "0.5rem 1.5rem" }}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span style={{ color: "var(--green)", fontSize: "0.85rem" }}>{item.number}</span>
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </nav>
 
-      {/* Overlay untuk mobile menu */}
+      {/* Mobile Backdrop */}
       {isMobileMenuOpen && (
         <div
           style={{
             position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            background: "rgba(10, 25, 47, 0.95)",
+            inset: 0,
+            background: "rgba(2, 12, 27, 0.72)",
+            backdropFilter: "blur(4px)",
             zIndex: 999,
           }}
           onClick={() => setIsMobileMenuOpen(false)}

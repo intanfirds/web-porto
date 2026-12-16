@@ -4,12 +4,10 @@ import PropTypes from "prop-types";
 const ProjectCard = ({ project }) => {
   return (
     <div
-      className="glass"
+      className="glass glass-hover project-card"
       style={{
-        borderRadius: "10px",
+        borderRadius: "12px",
         overflow: "hidden",
-        transition: "all 0.25s ease",
-        border: "1px solid var(--lightest-navy)",
         height: "100%",
         display: "flex",
         flexDirection: "column",
@@ -19,30 +17,24 @@ const ProjectCard = ({ project }) => {
         style={{
           position: "relative",
           overflow: "hidden",
+          borderBottom: "1px solid rgba(100, 255, 218, 0.08)",
         }}
       >
-        <img
-          src={project.image}
-          alt={project.title}
-          style={{
-            width: "100%",
-            height: "200px",
-            objectFit: "cover",
-            transition: "transform 0.25s ease",
-          }}
-        />
+        <img src={project.image} alt={project.title} className="project-card-img" />
         <div
           style={{
             position: "absolute",
-            top: "1rem",
-            right: "1rem",
-            background: "var(--green)",
-            color: "var(--deep-navy)",
-            padding: "0.3rem 0.8rem",
-            borderRadius: "3px",
+            top: "0.85rem",
+            right: "0.85rem",
+            background: "rgba(10, 25, 47, 0.88)",
+            backdropFilter: "blur(6px)",
+            border: "1px solid var(--green-border)",
+            color: "var(--green)",
+            padding: "0.28rem 0.7rem",
+            borderRadius: "999px",
             fontSize: "0.7rem",
-            fontWeight: "bold",
-            fontFamily: "SF Mono, Fira Code, monospace",
+            fontWeight: "600",
+            fontFamily: "var(--font-mono)",
           }}
         >
           {project.category}
@@ -57,11 +49,26 @@ const ProjectCard = ({ project }) => {
           flexDirection: "column",
         }}
       >
+        {project.period && (
+          <span
+            style={{
+              color: "var(--green)",
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.75rem",
+              marginBottom: "0.45rem",
+              display: "block",
+            }}
+          >
+            {project.period}
+          </span>
+        )}
+
         <h3
           style={{
-            fontSize: "1.3rem",
-            marginBottom: "1rem",
+            fontSize: "1.22rem",
+            marginBottom: "0.75rem",
             color: "var(--lightest-slate)",
+            lineHeight: "1.3",
           }}
         >
           {project.title}
@@ -70,10 +77,10 @@ const ProjectCard = ({ project }) => {
         <p
           style={{
             color: "var(--light-slate)",
-            lineHeight: "1.6",
-            marginBottom: "1.5rem",
+            lineHeight: "1.65",
+            marginBottom: "1.4rem",
             flex: 1,
-            fontSize: "0.95rem",
+            fontSize: "0.92rem",
           }}
         >
           {project.description}
@@ -83,22 +90,12 @@ const ProjectCard = ({ project }) => {
           style={{
             display: "flex",
             flexWrap: "wrap",
-            gap: "0.5rem",
-            marginBottom: "1.5rem",
+            gap: "0.45rem",
+            marginBottom: "1.4rem",
           }}
         >
           {project.technologies.slice(0, 4).map((tech, index) => (
-            <span
-              key={index}
-              style={{
-                color: "var(--green)",
-                fontFamily: "SF Mono, Fira Code, monospace",
-                fontSize: "0.7rem",
-                background: "var(--green-tint)",
-                padding: "0.3rem 0.6rem",
-                borderRadius: "3px",
-              }}
-            >
+            <span key={index} className="tech-tag" style={{ fontSize: "0.7rem" }}>
               {tech}
             </span>
           ))}
@@ -106,8 +103,10 @@ const ProjectCard = ({ project }) => {
             <span
               style={{
                 color: "var(--slate)",
-                fontFamily: "SF Mono, Fira Code, monospace",
+                fontFamily: "var(--font-mono)",
                 fontSize: "0.7rem",
+                alignSelf: "center",
+                paddingLeft: "0.2rem",
               }}
             >
               +{project.technologies.length - 4} more
@@ -118,7 +117,7 @@ const ProjectCard = ({ project }) => {
         <div
           style={{
             display: "flex",
-            gap: "1rem",
+            gap: "0.85rem",
             marginTop: "auto",
           }}
         >
@@ -129,11 +128,9 @@ const ProjectCard = ({ project }) => {
               rel="noopener noreferrer"
               className="secondary-btn"
               style={{
-                padding: "0.7rem 1.2rem",
+                padding: "0.65rem 1rem",
                 fontSize: "0.8rem",
-                textDecoration: "none",
                 flex: 1,
-                textAlign: "center",
               }}
             >
               View Code
@@ -146,14 +143,12 @@ const ProjectCard = ({ project }) => {
               rel="noopener noreferrer"
               className="premium-btn"
               style={{
-                padding: "0.7rem 1.2rem",
+                padding: "0.65rem 1rem",
                 fontSize: "0.8rem",
-                textDecoration: "none",
                 flex: 1,
-                textAlign: "center",
               }}
             >
-              Live Demo
+              <span>{project.liveLabel || "Live Demo"}</span>
             </a>
           )}
         </div>
@@ -171,8 +166,10 @@ ProjectCard.propTypes = {
     technologies: PropTypes.arrayOf(PropTypes.string).isRequired,
     githubUrl: PropTypes.string,
     liveUrl: PropTypes.string,
+    liveLabel: PropTypes.string,
     category: PropTypes.string.isRequired,
     featured: PropTypes.bool,
+    period: PropTypes.string,
   }).isRequired,
 };
 

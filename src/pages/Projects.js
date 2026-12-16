@@ -6,7 +6,7 @@ import bebasTanggunganImage from "../assets/images/bebas_tanggungan.png";
 import tracerStudyImage from "../assets/images/tracer_study.png";
 import k3FamilymartImage from "../assets/images/k3_familymart.png";
 import hrisImage from "../assets/images/hris.jpeg";
-import filmImage from "../assets/images/film.png";
+import filmImage from "../assets/images/kelompok-film.jpg";
 
 const Projects = () => {
   const allProjects = [
@@ -72,30 +72,31 @@ const Projects = () => {
     },
     {
       id: 5,
-      title: "Sistem Rekomendasi Film (Masih dalam pengembangan)",
+      title: "Sistem Rekomendasi Film",
       description:
         "Website sistem rekomendasi film menggunakan pendekatan hybrid: Content-Based Filtering (CBF), Naïve Bayes, dan Simple Additive Weighting (SAW). Bertanggung jawab pada back-end dan pengolahan data.",
       longDescription:
         "Sistem rekomendasi film yang menggabungkan tiga metode untuk menghasilkan rekomendasi yang lebih akurat. Content-Based Filtering untuk kemiripan konten, Naïve Bayes (Teorem Bayes) untuk probabilitas preferensi pengguna, dan Simple Additive Weighting (SAW) untuk pembobotan kriteria. Bertanggung jawab pada pengembangan back-end dan implementasi ketiga algoritma rekomendasi.",
       image: filmImage,
       technologies: ["PHP", "JavaScript", "MySQL", "CBF", "Naïve Bayes", "SAW"],
-      githubUrl: null,
-      liveUrl: null,
-      category: "-",
+      githubUrl: "https://github.com/DapedGuardiola/NextWatch-projects",
+      liveUrl: "https://drive.google.com/drive/folders/1FylFjdiQBPBKCf4lYvkH6lBAc81V4-5L",
+      liveLabel: "Dokumentasi",
+      category: "Back-End & Data",
       featured: false,
-      period: "Mar 2025 – Sekarang",
+      period: "Mar 2026 – Jun 2026",
     },
   ];
 
   const categories = [
+    "Data Engineer",
     "Back-End Developer",
     "Database Engineer",
-    "Project Manager",
     "Full Stack Developer",
     "Mobile Developer (Flutter)",
+    "Project Manager",
     "Data Analyst",
-    "BI Developer",
-    "System Analyst",
+    "Geospatial & AI Developer",
   ];
 
   return (
@@ -104,105 +105,102 @@ const Projects = () => {
         minHeight: "100vh",
         background: "var(--deep-navy)",
         color: "var(--slate)",
-        padding: "100px 2rem 2rem 2rem",
+        padding: "100px 1.5rem 3rem 1.5rem",
       }}
     >
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
         {/* Header Section */}
-        <section style={{ padding: "4rem 0" }}>
+        <section style={{ padding: "2.5rem 0 1.5rem" }}>
           <div className="numbered-heading projects">My Projects</div>
 
           <p
             style={{
-              fontSize: "1.1rem",
-              lineHeight: "1.7",
-              maxWidth: "600px",
-              marginBottom: "3rem",
+              fontSize: "1.05rem",
+              lineHeight: "1.75",
+              maxWidth: "660px",
+              marginBottom: "2.5rem",
               color: "var(--slate)",
             }}
           >
-            Sistem informasi, aplikasi mobile, dan proyek data yang saya bangun sebagai
-            Back-End Developer, Database Engineer, Project Manager, dan Full Stack Mobile Developer.
-            Setiap proyek berfokus pada penyelesaian masalah bisnis menggunakan Laravel, database
-            relasional, Flutter, dan analisis data.
+            Sistem informasi, aplikasi mobile, dan proyek data yang saya bangun sebagai Data
+            Engineer, Back-End Developer, Database Engineer, Project Manager, dan Full Stack Mobile
+            Developer. Setiap proyek berfokus pada penyelesaian masalah bisnis menggunakan Laravel,
+            PostgreSQL/PostGIS, SQL Server/MySQL, Flutter, dan analisis data.
           </p>
 
           {/* Project Stats */}
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "2rem",
-              marginBottom: "4rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+              gap: "1.5rem",
+              marginBottom: "3rem",
             }}
           >
-            <div className="glass" style={{ padding: "1.5rem", textAlign: "center" }}>
+            <div className="glass glass-hover" style={{ padding: "1.5rem", textAlign: "center" }}>
               <div
                 style={{
-                  fontSize: "2.5rem",
+                  fontSize: "2.25rem",
                   fontWeight: "bold",
                   color: "var(--green)",
-                  marginBottom: "0.5rem",
+                  fontFamily: "var(--font-mono)",
+                  marginBottom: "0.35rem",
                 }}
               >
                 {allProjects.length}
               </div>
-              <div style={{ color: "var(--light-slate)" }}>Projects Completed</div>
+              <div style={{ color: "var(--light-slate)", fontSize: "0.9rem" }}>
+                Featured Projects
+              </div>
             </div>
 
-            <div className="glass" style={{ padding: "1.5rem", textAlign: "center" }}>
+            <div className="glass glass-hover" style={{ padding: "1.5rem", textAlign: "center" }}>
               <div
                 style={{
-                  fontSize: "2.5rem",
+                  fontSize: "2.25rem",
                   fontWeight: "bold",
                   color: "var(--green)",
-                  marginBottom: "0.5rem",
+                  fontFamily: "var(--font-mono)",
+                  marginBottom: "0.35rem",
                 }}
               >
                 2+
               </div>
-              <div style={{ color: "var(--light-slate)" }}>Years Experience</div>
+              <div style={{ color: "var(--light-slate)", fontSize: "0.9rem" }}>
+                Years Project &amp; Intern Exp.
+              </div>
             </div>
 
-            <div className="glass" style={{ padding: "1.5rem", textAlign: "center" }}>
+            <div className="glass glass-hover" style={{ padding: "1.5rem", textAlign: "center" }}>
               <div
                 style={{
-                  fontSize: "2.5rem",
+                  fontSize: "2.25rem",
                   fontWeight: "bold",
                   color: "var(--green)",
-                  marginBottom: "0.5rem",
+                  fontFamily: "var(--font-mono)",
+                  marginBottom: "0.35rem",
                 }}
               >
-                15+
+                20+
               </div>
-              <div style={{ color: "var(--light-slate)" }}>Technologies</div>
+              <div style={{ color: "var(--light-slate)", fontSize: "0.9rem" }}>Technologies</div>
             </div>
           </div>
 
           {/* Role Badges */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "3rem" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginBottom: "2.5rem" }}>
             <div
               style={{
                 color: "var(--light-slate)",
                 fontSize: "0.9rem",
                 alignSelf: "center",
-                marginRight: "0.5rem",
+                marginRight: "0.4rem",
               }}
             >
               Peran yang pernah saya kerjakan:
             </div>
             {categories.map((category) => (
-              <span
-                key={category}
-                style={{
-                  border: "1px solid var(--green)",
-                  color: "var(--green)",
-                  padding: "0.4rem 1rem",
-                  borderRadius: "20px",
-                  fontSize: "0.8rem",
-                  fontFamily: "SF Mono, Fira Code, monospace",
-                }}
-              >
+              <span key={category} className="role-pill">
                 {category}
               </span>
             ))}
@@ -210,14 +208,8 @@ const Projects = () => {
         </section>
 
         {/* Projects Grid */}
-        <section style={{ padding: "2rem 0" }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-              gap: "2rem",
-            }}
-          >
+        <section style={{ padding: "1rem 0 2rem" }}>
+          <div className="projects-grid">
             {allProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
@@ -225,10 +217,10 @@ const Projects = () => {
         </section>
 
         {/* Call to Action */}
-        <section style={{ textAlign: "center", padding: "6rem 0" }}>
+        <section style={{ textAlign: "center", padding: "5rem 0 2.5rem" }}>
           <h2
             style={{
-              fontSize: "2rem",
+              fontSize: "clamp(1.6rem, 3vw, 2rem)",
               color: "var(--lightest-slate)",
               marginBottom: "1rem",
             }}
@@ -237,18 +229,24 @@ const Projects = () => {
           </h2>
           <p
             style={{
-              fontSize: "1.1rem",
+              fontSize: "1.02rem",
               color: "var(--slate)",
               marginBottom: "2rem",
-              maxWidth: "500px",
+              maxWidth: "520px",
               margin: "0 auto 2rem auto",
+              lineHeight: "1.7",
             }}
           >
-            Saya sedang mencari kesempatan magang. Jangan ragu untuk menghubungi saya untuk
-            mendiskusikan proyek atau peluang kolaborasi!
+            Saya terbuka untuk peluang kerja, freelance, dan kolaborasi proyek. Jangan ragu untuk
+            menghubungi saya!
           </p>
-          <a href="mailto:intanfir27@gmail.com" className="premium-btn">
-            Get In Touch
+          <a
+            href="https://wa.me/6285706567078"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="premium-btn"
+          >
+            <span>💬 Chat via WhatsApp</span>
           </a>
         </section>
       </div>
